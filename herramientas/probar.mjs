@@ -5,7 +5,7 @@ import { servir } from './servir.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'iym-'));
 let mal = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) mal++; };
-const armar = (salida, contenido) => execFileSync('node', [path.join(raiz, 'herramientas/armar.mjs'), '--borrador'], { env: { ...process.env, SALIDA: salida, CONTENIDO: contenido } });
+const armar = (salida, contenido, extra = {}) => execFileSync('node', [path.join(raiz, 'herramientas/armar.mjs'), '--borrador'], { env: { ...process.env, PRIVADO: path.join(T, 'nada'), ...extra, SALIDA: salida, CONTENIDO: contenido } });
 // Versión 1: el contenido actual. Versión 2: con cambios en la unidad 1.
 const v1 = path.join(T, 'v1'), v2 = path.join(T, 'v2'), c2 = path.join(T, 'c2');
 armar(v1, path.join(raiz, 'contenido')); fs.cpSync(path.join(raiz, 'contenido'), c2, { recursive: true });
@@ -109,6 +109,31 @@ async function otrosNavegadores() {
   for (const r of rutas) { await ir(p, r); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) anchas.push(r); } ok(!anchas.length, 'Pantalla de 320 px con letra muy grande: nada se corta ' + anchas);
   await b.close(); await cerrar(s);
 }
-const R = await Promise.allSettled([sinConexion(), corteYActualizacion(), computadora(), versionVieja(), otrosNavegadores()]);
+// Unidades cerradas: no se pueden leer sin el código y se abren sin internet.
+async function candado() {
+  const pr = path.join(T, 'privado'), env = { PRIVADO: pr, CIFRADO: path.join(T, 'cifrado') }, k1 = path.join(T, 'k1'), k2 = path.join(T, 'k2'), secreto = 'zanahoria violeta';
+  for (const n of [2, 3]) { const d = `${pr}/unidad-${n}`; fs.mkdirSync(d, { recursive: true }); fs.copyFileSync(path.join(raiz, `contenido/unidad-${n}/unidad.json`), d + '/unidad.json');
+    fs.writeFileSync(d + '/explicacion.md', `Entrada.\n\n## Tema ${n}\n\nUna ${secreto}.\n`); fs.writeFileSync(d + '/presentacion.md', `# Uno\n\n${secreto}\n---\n# Dos\n\nFin`); fs.writeFileSync(`${d}/ficha-${n === 2 ? '07' : '11'}.md`, `### 1 · ${secreto}\n`); }
+  armar(k1, path.join(raiz, 'contenido'), env); const C = JSON.parse(fs.readFileSync(pr + '/codigos.json'));
+  const todo = d => fs.readdirSync(d, { recursive: true }).map(f => path.join(d, f)).filter(f => fs.statSync(f).isFile()).map(f => fs.readFileSync(f, 'latin1')).join('\n'), pub = todo(k1);
+  ok(![secreto, C.maestro, ...[2, 3].flatMap(n => [C.unidades[n].codigo, C.unidades[n].llave])].some(x => pub.includes(x)), 'Lo publicado no contiene el material cerrado ni los códigos');
+  fs.appendFileSync(pr + '/unidad-2/explicacion.md', '\nAgregado nuevo.\n'); const c3 = path.join(T, 'c3'); fs.cpSync(path.join(raiz, 'contenido'), c3, { recursive: true }); fs.writeFileSync(c3 + '/novedades.json', JSON.stringify([{ version: '9999.2', fecha: '2027-01-01', cambios: ['x'] }])); 
+  const s = await servir(k1), P = s.address().port, U = `http://localhost:${P}/app/`, perfil = path.join(T, 'p9'); armar(k2, c3, env);
+  let { c, p } = await abrirCon(perfil, U + '#/descarga'); await p.waitForSelector('[data-bajar]'); await p.click('[data-bajar]'); await p.waitForSelector('.listo'); await c.close(); await cerrar(s);
+  ({ c, p } = await abrirCon(perfil, U)); await ir(p, '#/lecturas'); ok((await p.textContent('.libro.u2')).includes('Próximamente') && (await p.textContent('.libro.u2')).includes('Tengo el código'), 'La unidad cerrada se ve como «Próximamente»');
+  await ir(p, '#/ficha/7'); ok(!!(await p.$('.candado')) && !(await p.textContent('main')).includes(secreto), 'Con el enlace directo tampoco se ve');
+  const poner = async x => { await p.fill('#codigo', x); await p.click('.candado .boton'); };
+  await poner('AAAA-2222'); await p.waitForSelector('text=Ese código no es'); ok(true, 'Un código equivocado no abre');
+  await ir(p, '#/unidad/2'); await poner(C.unidades[2].codigo.toLowerCase().replace('-', ' ')); await p.waitForSelector('text=Se abrió la unidad 2');
+  await ir(p, '#/ficha/7'); const f7 = (await p.textContent('main')).includes(secreto); await ir(p, '#/presentacion/2'); ok(f7 && await p.locator('.diapo').count() === 2, 'Con el código abren la lectura, la ficha y la presentación sin internet, en minúscula o sin guion');
+  await ir(p, '#/buscar'); await p.fill('#q', secreto); ok((await p.textContent('#res')).includes('Unidad 2') && !(await p.textContent('#res')).includes('Unidad 3'), 'El buscador encuentra solo lo abierto');
+  await ir(p, '#/unidad/3'); ok(!!(await p.$('.candado')), 'El código de una unidad no abre otra');
+  await c.close(); const s2 = await servir(k2, P); ({ c, p } = await abrirCon(perfil, U)); await ir(p, '#/descarga'); await p.waitForSelector('[data-bajar]'); await p.click('[data-bajar]'); await p.waitForFunction(() => /9999.2/.test(document.querySelector('.listo')?.textContent)); await ir(p, '#/unidad/2/explicacion');
+  await p.waitForSelector('article h2'); ok((await p.textContent('main')).includes('Agregado nuevo'), 'Después de cerrar la app y actualizar, sigue abierta');
+  await ir(p, '#/unidad/3'); await poner(C.maestro); await p.waitForSelector('text=Se abri'); await ir(p, '#/ficha/11'); ok((await p.textContent('main')).includes(secreto), 'El código de la docente abre todo');
+  await ir(p, '#/ajustes'); await Promise.all([p.waitForEvent('load'), p.click('[data-cerrar]')]); await p.waitForSelector('main h1'); await ir(p, '#/unidad/2'); ok(!!(await p.$('.candado')), '«Volver a cerrarlas» las cierra'); ok(!p.errores.length, 'Candado: sin errores ' + p.errores);
+  await c.close(); await cerrar(s2);
+}
+const R = await Promise.allSettled([candado(), sinConexion(), corteYActualizacion(), computadora(), versionVieja(), otrosNavegadores()]);
 R.forEach(r => { if (r.status === 'rejected') { mal++; console.log('✗ ' + r.reason.stack); } });
 fs.rmSync(T, { recursive: true, force: true }); console.log(mal ? `\n${mal} pruebas fallaron` : '\nTodo bien'); process.exit(mal ? 1 : 0);

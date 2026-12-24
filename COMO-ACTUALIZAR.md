@@ -11,6 +11,17 @@ No necesitás programar. Todo el material está en la carpeta `contenido/`, con 
 
 A tus alumnos les aparece el mismo aviso cuando tienen internet, con lo que cambió y cuánto pesa. Lo que ya tenían sigue funcionando hasta que termina la descarga.
 
+## Unidades que se abren con código
+
+Las unidades cerradas se ven como «Próximamente». El material ya está en el celular, pero cifrado: sin el código no se puede leer.
+
+- **Para abrir una en clase**: escribí su código en el pizarrón. Los alumnos entran a la unidad, lo escriben una vez y queda abierta. Funciona sin internet.
+- **Para verlas todas vos**: usá el código de la docente. No lo compartas, porque abre todo el año.
+- **Para volver a cerrarlas en tu equipo**: Ajustes → Volver a cerrarlas.
+- **Dónde están los códigos**: en `codigos.json`, en el repositorio privado `inst-y-mant-5-privado`. Ahí también está el material sin cifrar de esas unidades.
+
+No copies nada del repositorio privado a este, que es público.
+
 ## Dónde está cada cosa
 
 | Quiero cambiar | Archivo |
@@ -47,12 +58,13 @@ En `contenido/curso.json`:
 El repositorio es público: cualquiera puede ver todo lo que hay, no solo la app.
 
 - Respuestas, claves o evaluaciones.
+- Los códigos de las unidades, ni su material sin cifrar.
 - Listas, notas, trabajos o fotos de alumnos.
 - Tus archivos originales. La carpeta `materiales/` y los PDF, Word, Excel y PowerPoint están bloqueados para que no se suban por error.
 
 ## Pasos técnicos (los hace Claude Code)
 
-1. Editar `contenido/`.
+1. Clonar `inst-y-mant-5-privado` al lado de este repositorio. Las unidades cerradas se editan ahí (`unidad-N/`) y las abiertas en `contenido/`. Al armar, `cifrado/` se actualiza solo.
 2. Agregar arriba de todo en `contenido/novedades.json` una versión nueva con los cambios en lenguaje simple.
 3. `node herramientas/armar.mjs` (con `--faltan` muestra lo pendiente).
 4. `node herramientas/probar.mjs`: todo tiene que dar bien.

@@ -42,8 +42,66 @@ function datos(ruta) {
   return fetch('datos/' + ruta + '.json').then(function (r) {
     if (!r.ok) throw new Error(r.status);
     return r.json();
-  }).then(function (j) { document.body.classList.remove('cargando'); cacheDatos[ruta] = j; return j; }, function (e) { document.body.classList.remove('cargando'); throw e; });
+  }).then(function (j) { return j.cerrada ? Candado.leer(j) : j; }).then(function (j) { document.body.classList.remove('cargando'); cacheDatos[ruta] = j; return j; }, function (e) { document.body.classList.remove('cargando'); throw e; });
 }
+
+// ---------- Unidades que se abren en clase con un código ----------
+// El material viaja cifrado. Con el código se obtiene la llave, que queda guardada solo en este celular.
+var Candado = {
+  bytes: function (t) { var b = atob(t), r = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i); return r; },
+  descifrar: async function (llave, t) {
+    var b = Candado.bytes(t), k = await crypto.subtle.importKey('raw', llave, 'AES-GCM', false, ['decrypt']);
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12)));
+  },
+  // Con la llave guardada devuelve el material; si no, una unidad vacía que se ve como «Próximamente».
+  leer: async function (j) {
+    var u = curso.unidades[j.numero - 1], t = traer('llave:' + j.numero), vacia = { numero: j.numero, titulo: u.titulo, fichas: u.fichas };
+    if (!t) return vacia;
+    try { var x = JSON.parse(new TextDecoder().decode(await Candado.descifrar(Candado.bytes(t), j.dato))); }
+    catch (e) { return vacia; }
+    x.ficha.abierta = 1; curso.unidades[j.numero - 1] = x.ficha; Candado.textos[j.numero] = x.textos;
+    return x.datos;
+  },
+  textos: {},
+  cerradas: function () { return curso.unidades.filter(function (u) { return u.cerrada; }); },
+  // Al arrancar abre las unidades que ya tenían su código puesto.
+  arrancar: function () {
+    return Promise.all(Candado.cerradas().filter(function (u) { return traer('llave:' + u.numero); }).map(function (u) { return datos('unidad-' + u.numero).catch(function () {}); }));
+  },
+  // Prueba el código en todas las unidades cerradas. Devuelve las que abrió.
+  probar: async function (codigo) {
+    var limpio = codigo.toUpperCase().replace(/[^A-Z0-9]/g, ''), L = Candado.cerradas(), abiertas = [], hechas = {};
+    if (limpio.length < 8) return abiertas;
+    var clave = await crypto.subtle.importKey('raw', new TextEncoder().encode(limpio), 'PBKDF2', false, ['deriveBits']);
+    for (var i = 0; i < L.length; i++) {
+      var n = L[i].numero, r = await fetch('datos/unidad-' + n + '.json'); if (!r.ok) throw new Error(r.status);
+      var j = await r.json(), kek = hechas[j.sal] = hechas[j.sal] || new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: Candado.bytes(j.sal), iterations: j.vueltas }, clave, 256));
+      for (var k = 0; k < j.llaves.length; k++) {
+        try { var llave = await Candado.descifrar(kek, j.llaves[k]); } catch (e) { continue; }
+        guardar('llave:' + n, btoa(String.fromCharCode.apply(null, llave))); delete cacheDatos['unidad-' + n];
+        if ((await datos('unidad-' + n)).explicacion !== undefined) abiertas.push(n);
+        break;
+      }
+    }
+    if (abiertas.length) delete cacheDatos.buscador;
+    return abiertas;
+  },
+  caja: function () {
+    return '<form class="candado"><label for="codigo"><strong>Se abre en clase</strong>Cuando te den el código, escribilo acá. Anda sin internet.</label><div><input id="codigo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" maxlength="24"><button class="boton">Abrir</button></div><p role="status"></p></form>';
+  }
+};
+document.addEventListener('submit', function (e) {
+  if (!e.target.classList.contains('candado')) return;
+  e.preventDefault();
+  var f = e.target, b = $('button', f), p = $('p', f), aca = location.hash;
+  b.disabled = true; p.textContent = 'Abriendo…';
+  Candado.probar($('input', f).value).then(function (L) {
+    b.disabled = false;
+    if (!L.length) { p.textContent = 'Ese código no es. Revisalo y probá de nuevo.'; return; }
+    if (location.hash === aca) { mostrar(); window.scrollTo(0, 0); }
+    decir(L.length > 1 ? 'Se abrieron las unidades ' + L.join(', ') + '.' : 'Se abrió la unidad ' + L[0] + '.');
+  }, function () { b.disabled = false; p.textContent = 'Esta unidad todavía no está en tu celular. Conectate y descargá el material.'; });
+});
 
 // ---------- Descarga sin conexión ----------
 var RAIZ = new URL('./', location.href.split('#')[0]).href;
@@ -260,13 +318,14 @@ function fichas() {
     curso.unidades.map(function (u) { return '<section class="grupo u' + u.numero + '">' + tituloGrupo(u) + '<ul class="tarjetas">' + u.fichas.map(tarjetaFicha).join('') + '</ul></section>'; }).join(''),
     titulo: 'Fichas', menu: '#/fichas' });
 }
+var tengoCodigo = function (u) { return u.cerrada ? '<p class="acciones"><a class="boton suave" href="#/unidad/' + u.numero + '">Tengo el código</a></p>' : ''; };
 function lecturas() {
   poner({ html: cab('Material de lectura', 'La explicación de cada unidad, para leer a tu ritmo. Con A− y A+ cambiás el tamaño de la letra.', 'lecturas') +
     '<ul class="libros">' + curso.unidades.map(function (u) {
       var d = dibujo(u.numero) + '<div><p class="de">Unidad ' + u.numero + '</p><h2>' + esc(u.titulo) + '</h2><p>' + esc(u.resumen) + '</p>';
       return '<li class="libro u' + u.numero + (u.explicacion ? '' : ' pronto') + '">' + d + (u.explicacion
         ? '<p class="chips">' + chip(ico('reloj') + 'Unos ' + u.minutos + ' minutos') + chip((u.temas.length - 1) + ' temas') + '</p><details class="indice"><summary>Ver los temas</summary><ol>' + u.temas.map(function (t, i) { return '<li><a href="#/unidad/' + u.numero + '/explicacion/' + (i + 1) + '">' + esc(t) + '</a></li>'; }).join('') + '</ol></details><a class="boton" href="#/unidad/' + u.numero + '/explicacion">Leer</a>'
-        : '<p class="chips">' + chip('Próximamente') + '</p>') + '</div></li>';
+        : '<p class="chips">' + chip('Próximamente') + '</p>' + tengoCodigo(u)) + '</div></li>';
     }).join('') + '</ul>', titulo: 'Material de lectura', menu: '#/lecturas' });
 }
 function presentaciones() {
@@ -274,7 +333,7 @@ function presentaciones() {
     '<ul class="salas">' + curso.unidades.map(function (u) {
       return '<li class="sala u' + u.numero + (u.presentacion ? '' : ' pronto') + '"><div class="telon">' + dibujo(u.numero) + '</div><div class="cuerpo"><p class="de">Unidad ' + u.numero + '</p><h2>' + esc(u.titulo) + '</h2>' +
         (u.presentacion ? '<p>' + esc(u.detalle) + '</p><p class="chips">' + chip(u.presentacion + ' diapositivas') + '</p><p class="acciones"><a class="boton" data-proyectar href="#/presentacion/' + u.numero + '/1">' + ico('pantalla') + 'Proyectar</a><a class="boton suave" href="#/presentacion/' + u.numero + '">Ver acá</a></p>'
-          : '<p>' + esc(u.resumen) + '</p><p class="chips">' + chip('Próximamente') + '</p>') + '</div></li>';
+          : '<p>' + esc(u.resumen) + '</p><p class="chips">' + chip('Próximamente') + '</p>' + tengoCodigo(u)) + '</div></li>';
     }).join('') + '</ul><section class="teclas"><h2>Teclas para dar la clase</h2>' + TECLAS + '</section>', titulo: 'Presentaciones', menu: '#/presentaciones' });
 }
 var TECLAS = '<dl>' + [['→ o espacio', 'Siguiente'], ['←', 'Anterior'], ['↓', 'Mostrar la próxima respuesta'], ['F', 'Pantalla completa'], ['C', 'Colores claros u oscuros'], ['Inicio y Fin', 'Primera y última'], ['Esc', 'Salir']].map(function (x) { return '<div><dt><kbd>' + x[0] + '</kbd></dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
@@ -296,7 +355,7 @@ var SECCIONES = { fichas: fichas, lecturas: lecturas, presentaciones: presentaci
 
 function unidad(n) {
   var u = curso.unidades[n - 1]; if (!u) return noEsta();
-  var h = '<div class="tapa"><div><p class="de">Unidad ' + n + '</p><h1>' + esc(u.titulo) + '</h1><p class="res">' + esc(u.resumen) + '</p></div>' + dibujo(n) + '</div>';
+  var h = '<div class="tapa"><div><p class="de">Unidad ' + n + '</p><h1>' + esc(u.titulo) + '</h1><p class="res">' + esc(u.resumen) + '</p></div>' + dibujo(n) + '</div>' + (u.cerrada ? Candado.caja() : '');
   h += '<h2>Para estudiar</h2><ul class="lista">' +
     (u.explicacion ? fila('#/unidad/' + n + '/explicacion', 'Material de lectura', 'Unos ' + u.minutos + ' minutos') : filaPronto('Material de lectura')) +
     (u.presentacion ? fila('#/presentacion/' + n, 'Presentación', u.presentacion + ' diapositivas') : filaPronto('Presentación')) + filaPronto('Autoevaluación') + '</ul>' +
@@ -444,7 +503,7 @@ function buscar() {
   return datos('buscador').then(function (B) {
     poner({ html: cab('Buscar', 'En las fichas, las lecturas, las presentaciones y el glosario.', 'buscar') + '<label class="oculto" for="q">Qué querés buscar</label><input id="q" type="search" placeholder="Por ejemplo: memoria RAM" autocomplete="off" enterkeyhint="search"><div id="res" aria-live="polite"></div>', titulo: 'Buscar', menu: '#/buscar' });
     var q = $('#q'), res = $('#res'), TIPO = { ficha: 'Ficha', unidad: 'Lectura', presentacion: 'Presentación' };
-    if (!B.pend) { B.pend = true; // también encuentra por título lo que todavía no está
+    if (!B.pend) { B.pend = true; Object.keys(Candado.textos).forEach(function (n) { B.textos = B.textos.concat(Candado.textos[n]); }); // también encuentra por título lo que todavía no está
       todasLasFichas().forEach(function (f) { if (!f.lista) B.textos.push({ t: 'Ficha ' + f.numero + ': ' + f.titulo, x: f.resumen, u: f.unidad.numero, falta: true }); }); }
     B.textos.forEach(function (x) { x.n = x.n || sinTilde(x.t + ' ' + x.x); x.k = x.falta ? 'Ficha' : TIPO[x.r.split('/')[1]]; });
     B.glosario.forEach(function (g) { g.n = g.n || sinTilde(g.t + ' ' + g.d); });
@@ -577,11 +636,12 @@ function bajar(desde) {
 
 function ajustes() {
   var t = temaElegido(), l = document.documentElement.getAttribute('data-letra') || 'normal';
+  var hayAbiertas = curso.unidades.some(function (u) { return u.abierta; });
   var op = function (g, v, x, on) { return '<label><input type="radio" name="' + g + '" value="' + v + '"' + (on ? ' checked' : '') + '><span>' + x + '</span></label>'; };
   poner({ html: '<h1>Ajustes</h1><fieldset><legend>Pantalla</legend>' + op('tema', 'claro', 'Clara', t === 'claro') + op('tema', 'oscuro', 'Oscura', t !== 'claro') + '</fieldset>' +
     '<fieldset><legend>Tamaño de la letra</legend>' + op('letra', 'chica', 'Chica', l === 'chica') + op('letra', 'normal', 'Normal', l === 'normal') + op('letra', 'grande', 'Grande', l === 'grande') + op('letra', 'enorme', 'Muy grande', l === 'enorme') + '</fieldset>' +
     '<div class="texto"><h2>Tus datos</h2><p>La app no pide usuario, no tiene publicidad y no junta información sobre vos. Lo que elegís acá queda solo en este celular.</p></div><ul class="lista">' +
-    fila('#/instalar', 'Cómo instalar la app') + '</ul><p class="alpie">Versión ' + esc(curso.version) + '</p>', titulo: 'Ajustes', menu: '#/ajustes' });
+    fila('#/instalar', 'Cómo instalar la app') + '</ul>' + (hayAbiertas ? '<div class="texto"><h2>Unidades abiertas con código</h2><p>Si las cerrás, vuelven a verse como «Próximamente» hasta que escribas el código otra vez.</p><button type="button" class="boton suave" data-cerrar>Volver a cerrarlas</button></div>' : '') + '<p class="alpie">Versión ' + esc(curso.version) + '</p>', titulo: 'Ajustes', menu: '#/ajustes' });
   [].forEach.call(principal.querySelectorAll('input'), function (i) {
     i.onchange = function () { document.documentElement.setAttribute('data-' + i.name, i.value); guardar(i.name, i.value); };
   });
@@ -606,6 +666,7 @@ document.addEventListener('click', function (e) {
   if (t.hasAttribute('data-cambiar-tema')) cambiarTema();
   if (t.hasAttribute('data-filtro')) filtrar(t);
   if (t.hasAttribute('data-bajar')) bajar(t.getAttribute('data-bajar') === 'aca' ? location.hash || '#/' : '');
+  if (t.hasAttribute('data-cerrar')) { curso.unidades.forEach(function (u) { try { localStorage.removeItem('iym:llave:' + u.numero); } catch (e) {} }); location.hash = '#/'; location.reload(); }
   if (t.hasAttribute('data-revisar')) { t.disabled = true; Descarga.revisar().then(descarga); }
   if (t.hasAttribute('data-demo')) {
     var c = t.parentNode, on = c.classList.toggle('activo');
@@ -669,6 +730,7 @@ function controlar() {
   try { if (hayCache) await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) { /* sigue con conexión */ }
   try { curso = await datos('curso'); }
   catch (e) { principal.innerHTML = '<h1>No pudimos abrir la app</h1><p class="bajada">La primera vez necesitás internet. Conectate y volvé a intentar.</p><button type="button" class="boton" id="otra">Volver a intentar</button>'; $('#otra').onclick = function () { location.reload(); }; return; }
+  await Candado.arrancar();
   Descarga.estado.activo = await Descarga.leer('activo').catch(function () { return null; });
   if (!location.hash || location.hash === '#/') {
     if (instalada && !Descarga.estado.activo) history.replaceState(null, '', '#/descarga');
