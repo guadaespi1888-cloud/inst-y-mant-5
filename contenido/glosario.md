@@ -1,0 +1,43 @@
+# Glosario
+
+Un término por línea, así: `- **Palabra**: definición.`
+
+- **All-in-One**: Computadora con todo integrado detrás de la pantalla.
+- **Ánodo / cátodo**: Patas positiva (larga) y negativa (corta) de un LED.
+- **Arduino**: Placa con microcontrolador que se programa.
+- **Backup**: Copia de seguridad en otro soporte.
+- **BIOS / UEFI**: Programa de la placa que prueba el hardware e inicia el sistema.
+- **Corriente (I)**: Cantidad de electrones que circula. Amperios (A).
+- **CPU**: Procesador: ejecuta las instrucciones.
+- **Driver**: Programa que permite usar un hardware.
+- **ESD**: Descarga electrostática: daña componentes.
+- **Fuente (PSU)**: Convierte 220 V de alterna en 12, 5 y 3,3 V de continua.
+- **GND**: Masa o tierra: 0 V del circuito.
+- **GPU**: Placa o chip de video.
+- **HDD / SSD**: Disco magnético / disco de estado sólido.
+- **IP**: Dirección de un dispositivo en una red.
+- **LAN / WAN**: Red local / red de área amplia (internet).
+- **LDR**: Resistencia que varía con la luz.
+- **Ley de Ohm**: V = I × R.
+- **Multímetro**: Mide tensión, corriente, resistencia y continuidad.
+- **Pila CMOS**: Conserva la hora y la configuración del BIOS.
+- **POST**: Autoprueba al encender la PC.
+- **PWM**: Simula valores intermedios prendiendo y apagando muy rápido.
+- **RAM**: Memoria de trabajo; se borra al apagar.
+- **Registro técnico**: Documento de cada intervención sobre un equipo.
+- **Resistencia (R)**: Oposición a la corriente. Ohmios (Ω).
+- **RJ45**: Ficha de 8 contactos del cable de red.
+- **Router / switch**: Une la red con internet / conecta equipos dentro de la red.
+- **Serial Monitor**: Ventana que muestra los datos que envía la placa.
+- **Tensión (V)**: “Fuerza” que empuja a los electrones. Voltios (V).
+- **Topología**: Forma en que se conecta una red.
+- **UTP**: Cable de red de cobre con 4 pares trenzados.
+- **Arquitectura de Von Neumann**: Esquema que siguen las computadoras: entrada, proceso con CPU y memoria, almacenamiento y salida.
+- **Hardware**: Lo que se puede tocar de una computadora.
+- **Software**: Los programas y las instrucciones.
+- **Monousuario**: Equipo que usa una sola persona por vez.
+- **Multiusuario**: Sistema que atiende a muchas personas al mismo tiempo.
+- **Orden de servicio**: Hoja donde se anota qué equipo entra, qué falla tiene y qué se acuerda con el cliente.
+- **Relevamiento**: Observar y anotar cómo está un equipo sin repararlo.
+- **Diagnóstico**: Averiguar la causa de una falla.
+- **Periférico**: Dispositivo que se conecta a la computadora, como un teclado o una impresora.

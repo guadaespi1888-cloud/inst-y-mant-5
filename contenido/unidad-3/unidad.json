@@ -1,0 +1,29 @@
+{
+  "titulo": "Desarmado, armado y mantenimiento",
+  "cuatrimestre": 1,
+  "resumen": "Tipos de mantenimiento, desarmado y armado de una netbook, y diagnóstico de fallas.",
+  "fichas": [
+    {
+      "numero": 11,
+      "semana": 10,
+      "titulo": "Preventivo o correctivo",
+      "tipo": "practica",
+      "resumen": "Los tipos de mantenimiento y un plan para el laboratorio."
+    },
+    {
+      "numero": 12,
+      "semana": 11,
+      "titulo": "Desarmado guiado de netbook",
+      "tipo": "practica",
+      "resumen": "La secuencia para desarmar y armar un equipo.",
+      "evaluable": true
+    },
+    {
+      "numero": 13,
+      "semana": 12,
+      "titulo": "El equipo no enciende: diagnóstico de fallas",
+      "tipo": "practica",
+      "resumen": "Cómo piensa un técnico cuando algo falla."
+    }
+  ]
+}

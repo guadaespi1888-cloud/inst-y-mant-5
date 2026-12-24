@@ -1,0 +1,20 @@
+[
+  {
+    "titulo": "Ya está la unidad 1",
+    "texto": "Tiene su lectura, su presentación y sus seis fichas. Las demás unidades llegan pronto.",
+    "enlace": "#/unidad/1",
+    "boton": "Ir a la unidad 1"
+  },
+  {
+    "titulo": "Traé siempre el cuadernillo",
+    "texto": "Las fichas se leen acá y se completan en papel.",
+    "enlace": "#/fichas",
+    "boton": "Ver las fichas"
+  },
+  {
+    "titulo": "Las fechas son orientativas",
+    "texto": "La fecha exacta de cada entrega está en Google Classroom.",
+    "enlace": "#/agenda",
+    "boton": "Ver la agenda"
+  }
+]

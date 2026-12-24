@@ -1,0 +1,44 @@
+{
+  "titulo": "Redes informáticas",
+  "cuatrimestre": 1,
+  "resumen": "Redes, topologías y dispositivos, cable UTP T568B, comandos de red y el TP «Mi empresa informática».",
+  "fichas": [
+    {
+      "numero": 16,
+      "semana": 15,
+      "titulo": "Dibujo la red",
+      "tipo": "practica",
+      "resumen": "Tipos de redes, topologías y dispositivos."
+    },
+    {
+      "numero": 17,
+      "semana": 16,
+      "titulo": "Armo un cable de red",
+      "tipo": "practica",
+      "resumen": "El cable UTP y las normas de colores.",
+      "evaluable": true
+    },
+    {
+      "numero": 18,
+      "semana": 17,
+      "titulo": "Comandos de red",
+      "tipo": "practica",
+      "resumen": "Diagnosticar la red desde la consola."
+    },
+    {
+      "numero": 19,
+      "semana": 17,
+      "titulo": "TP integrador: Mi empresa informática",
+      "tipo": "investigacion",
+      "resumen": "Planificar los equipos y la red de una empresa.",
+      "evaluable": true
+    },
+    {
+      "numero": 20,
+      "semana": 18,
+      "titulo": "Autoevaluación del 1.er cuatrimestre",
+      "tipo": "evaluacion",
+      "resumen": "Qué sabés hacer y qué tenés que repasar."
+    }
+  ]
+}

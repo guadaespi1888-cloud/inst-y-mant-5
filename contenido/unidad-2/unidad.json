@@ -1,0 +1,35 @@
+{
+  "titulo": "Tipos de equipos y componentes",
+  "cuatrimestre": 1,
+  "resumen": "Tipos de equipos, componentes internos, puertos y periféricos, y cómo elegir el equipo adecuado.",
+  "fichas": [
+    {
+      "numero": 7,
+      "semana": 5,
+      "titulo": "Cuatro equipos, cuatro usos",
+      "tipo": "practica",
+      "resumen": "Netbook, notebook, PC de escritorio y All-in-One."
+    },
+    {
+      "numero": 8,
+      "semana": 6,
+      "titulo": "Detective de componentes",
+      "tipo": "practica",
+      "resumen": "Los componentes internos y la placa madre."
+    },
+    {
+      "numero": 9,
+      "semana": 7,
+      "titulo": "Rotulo los puertos",
+      "tipo": "practica",
+      "resumen": "Los puertos del panel trasero y qué se conecta en cada uno."
+    },
+    {
+      "numero": 10,
+      "semana": 8,
+      "titulo": "¿Qué equipo le conviene?",
+      "tipo": "practica",
+      "resumen": "Cinco casos para elegir con criterio técnico."
+    }
+  ]
+}

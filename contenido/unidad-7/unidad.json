@@ -1,0 +1,29 @@
+{
+  "titulo": "Circuitos y electrónica básica",
+  "cuatrimestre": 2,
+  "resumen": "Símbolos, circuitos en serie y en paralelo, código de colores y Tinkercad.",
+  "fichas": [
+    {
+      "numero": 25,
+      "semana": 5,
+      "titulo": "Leo un esquema",
+      "tipo": "practica",
+      "resumen": "Las partes de un circuito y sus símbolos."
+    },
+    {
+      "numero": 26,
+      "semana": 6,
+      "titulo": "Serie o paralelo",
+      "tipo": "practica",
+      "resumen": "Dos formas de conectar."
+    },
+    {
+      "numero": 27,
+      "semana": 7,
+      "titulo": "Mis circuitos en Tinkercad",
+      "tipo": "practica",
+      "resumen": "Tres circuitos con LED en el simulador.",
+      "evaluable": true
+    }
+  ]
+}

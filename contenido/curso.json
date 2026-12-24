@@ -1,0 +1,356 @@
+{
+  "titulo": "Instalación y Mantenimiento de Equipos Monousuarios, 5.º año",
+  "ciclo": 2027,
+  "fechasConfirmadas": false,
+  "cuatrimestres": [
+    {
+      "numero": 1,
+      "lunesSemana1": "2027-03-08",
+      "lunesSinClase": [],
+      "semanas": [
+        {
+          "tema": "Presentación de la materia y el trabajo del técnico",
+          "unidad": 1,
+          "fichas": [
+            1,
+            2
+          ]
+        },
+        {
+          "tema": "Normas del taller, herramientas y ESD",
+          "unidad": 1,
+          "fichas": [
+            3,
+            4
+          ]
+        },
+        {
+          "tema": "Qué es una computadora",
+          "unidad": 1,
+          "fichas": [
+            5
+          ]
+        },
+        {
+          "tema": "Relevamiento de un equipo",
+          "unidad": 1,
+          "fichas": [
+            6
+          ]
+        },
+        {
+          "tema": "Tipos de computadoras",
+          "unidad": 2,
+          "fichas": [
+            7
+          ]
+        },
+        {
+          "tema": "Componentes internos",
+          "unidad": 2,
+          "fichas": [
+            8
+          ]
+        },
+        {
+          "tema": "Periféricos y puertos",
+          "unidad": 2,
+          "fichas": [
+            9
+          ]
+        },
+        {
+          "tema": "Casos de uso",
+          "unidad": 2,
+          "fichas": [
+            10
+          ]
+        },
+        {
+          "tema": "Pre-informe: evaluación de las unidades 1 y 2",
+          "unidad": 2,
+          "evaluacion": true
+        },
+        {
+          "tema": "Tipos de mantenimiento",
+          "unidad": 3,
+          "fichas": [
+            11
+          ]
+        },
+        {
+          "tema": "Desarmado de netbook",
+          "unidad": 3,
+          "fichas": [
+            12
+          ]
+        },
+        {
+          "tema": "Diagnóstico y limpieza",
+          "unidad": 3,
+          "fichas": [
+            13
+          ]
+        },
+        {
+          "tema": "Instalación del sistema operativo",
+          "unidad": 4,
+          "fichas": [
+            14
+          ]
+        },
+        {
+          "tema": "Drivers y backup",
+          "unidad": 4,
+          "fichas": [
+            15
+          ]
+        },
+        {
+          "tema": "Redes, topologías y dispositivos",
+          "unidad": 5,
+          "fichas": [
+            16
+          ]
+        },
+        {
+          "tema": "Armado de cable de red",
+          "unidad": 5,
+          "fichas": [
+            17
+          ]
+        },
+        {
+          "tema": "Comandos de red e inicio del TP",
+          "unidad": 5,
+          "fichas": [
+            18,
+            19
+          ]
+        },
+        {
+          "tema": "Exposición del TP y cierre",
+          "unidad": 5,
+          "fichas": [
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "lunesSemana1": "2027-08-09",
+      "lunesSinClase": [],
+      "semanas": [
+        {
+          "tema": "Magnitudes eléctricas",
+          "unidad": 6,
+          "fichas": [
+            21
+          ]
+        },
+        {
+          "tema": "Ley de Ohm y potencia",
+          "unidad": 6,
+          "fichas": [
+            22
+          ]
+        },
+        {
+          "tema": "CC, CA y seguridad",
+          "unidad": 6,
+          "fichas": [
+            23
+          ]
+        },
+        {
+          "tema": "Mediciones con multímetro",
+          "unidad": 6,
+          "fichas": [
+            24
+          ]
+        },
+        {
+          "tema": "Leer y dibujar esquemas",
+          "unidad": 7,
+          "fichas": [
+            25
+          ]
+        },
+        {
+          "tema": "Serie y paralelo",
+          "unidad": 7,
+          "fichas": [
+            26
+          ]
+        },
+        {
+          "tema": "Circuitos en Tinkercad",
+          "unidad": 7,
+          "fichas": [
+            27
+          ]
+        },
+        {
+          "tema": "Pre-informe: evaluación de las unidades 6 y 7",
+          "unidad": 7,
+          "evaluacion": true
+        },
+        {
+          "tema": "Conozco el Arduino",
+          "unidad": 8,
+          "fichas": [
+            28
+          ]
+        },
+        {
+          "tema": "Semáforo",
+          "unidad": 8,
+          "fichas": [
+            29
+          ]
+        },
+        {
+          "tema": "Pulsador y condicionales",
+          "unidad": 8,
+          "fichas": [
+            30
+          ]
+        },
+        {
+          "tema": "Brillo y Serial Monitor",
+          "unidad": 8,
+          "fichas": [
+            31
+          ]
+        },
+        {
+          "tema": "Sensor de luz",
+          "unidad": 8,
+          "fichas": [
+            32
+          ]
+        },
+        {
+          "tema": "Proyecto Farola automática: diseño",
+          "unidad": 8,
+          "fichas": [
+            33
+          ]
+        },
+        {
+          "tema": "Proyecto Farola automática: programa y pruebas",
+          "unidad": 8,
+          "fichas": [
+            33
+          ]
+        },
+        {
+          "tema": "Presentación y cierre anual",
+          "unidad": 8,
+          "fichas": [
+            34
+          ]
+        }
+      ]
+    }
+  ],
+  "trabajos": [
+    {
+      "numero": 1,
+      "cuatrimestre": 1,
+      "semana": 4,
+      "titulo": "Registro técnico: relevamiento",
+      "modalidad": "Grupal, 3",
+      "entrega": "Ficha 6, al final de la clase"
+    },
+    {
+      "numero": 2,
+      "cuatrimestre": 1,
+      "semana": 9,
+      "titulo": "Evaluación escrita de las unidades 1 y 2",
+      "modalidad": "Individual",
+      "entrega": "En clase"
+    },
+    {
+      "numero": 3,
+      "cuatrimestre": 1,
+      "semana": 11,
+      "titulo": "Registro de intervención: desarmado de netbook",
+      "modalidad": "Grupal, 3",
+      "entrega": "Ficha 12, al final de la clase"
+    },
+    {
+      "numero": 4,
+      "cuatrimestre": 1,
+      "semana": 16,
+      "titulo": "Cable de red con norma T568B",
+      "modalidad": "En parejas",
+      "entrega": "El cable y el resultado anotado en la ficha 17"
+    },
+    {
+      "numero": 5,
+      "cuatrimestre": 1,
+      "semana": 17,
+      "titulo": "TP integrador «Mi empresa informática»",
+      "modalidad": "Grupal, 2 o 3",
+      "entrega": "Informe. Exposición en la semana 18"
+    },
+    {
+      "numero": 6,
+      "cuatrimestre": 1,
+      "semana": 18,
+      "titulo": "Cuadernillo del 1.er cuatrimestre",
+      "modalidad": "Individual",
+      "entrega": "Fichas 1 a 20"
+    },
+    {
+      "numero": 7,
+      "cuatrimestre": 2,
+      "semana": 4,
+      "titulo": "Registro de mediciones con multímetro",
+      "modalidad": "En parejas",
+      "entrega": "Ficha 24, al final de la clase"
+    },
+    {
+      "numero": 8,
+      "cuatrimestre": 2,
+      "semana": 7,
+      "titulo": "Circuitos en Tinkercad",
+      "modalidad": "Individual",
+      "entrega": "Capturas en la carpeta de Drive del curso"
+    },
+    {
+      "numero": 9,
+      "cuatrimestre": 2,
+      "semana": 8,
+      "titulo": "Evaluación escrita y práctica de las unidades 6 y 7",
+      "modalidad": "Individual",
+      "entrega": "En clase"
+    },
+    {
+      "numero": 10,
+      "cuatrimestre": 2,
+      "semana": 10,
+      "titulo": "Semáforo con Arduino",
+      "modalidad": "En parejas",
+      "entrega": "Demostración y programa"
+    },
+    {
+      "numero": 11,
+      "cuatrimestre": 2,
+      "semana": 14,
+      "titulo": "Proyecto integrador «Farola automática»",
+      "modalidad": "Grupal, 2 o 3",
+      "entrega": "Esquema. Programa y registro en la semana 15, presentación en la 16"
+    },
+    {
+      "numero": 12,
+      "cuatrimestre": 2,
+      "semana": 16,
+      "titulo": "Cuadernillo del 2.º cuatrimestre",
+      "modalidad": "Individual",
+      "entrega": "Fichas 21 a 34"
+    }
+  ]
+}

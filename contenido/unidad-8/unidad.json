@@ -1,0 +1,58 @@
+{
+  "titulo": "Automatización con Arduino",
+  "cuatrimestre": 2,
+  "resumen": "Arduino, semáforo, pulsador, PWM y Serial Monitor, sensor de luz y el proyecto «Farola automática».",
+  "fichas": [
+    {
+      "numero": 28,
+      "semana": 9,
+      "titulo": "Conozco el Arduino",
+      "tipo": "practica",
+      "resumen": "Las partes de la placa y el primer programa."
+    },
+    {
+      "numero": 29,
+      "semana": 10,
+      "titulo": "Programo un semáforo",
+      "tipo": "practica",
+      "resumen": "Tres LED y un programa.",
+      "evaluable": true
+    },
+    {
+      "numero": 30,
+      "semana": 11,
+      "titulo": "Un botón que decide",
+      "tipo": "practica",
+      "resumen": "Entradas digitales y condicionales."
+    },
+    {
+      "numero": 31,
+      "semana": 12,
+      "titulo": "Controlo el brillo",
+      "tipo": "practica",
+      "resumen": "Entradas analógicas, PWM y Serial Monitor."
+    },
+    {
+      "numero": 32,
+      "semana": 13,
+      "titulo": "Si está oscuro...",
+      "tipo": "practica",
+      "resumen": "El sensor de luz LDR."
+    },
+    {
+      "numero": 33,
+      "semana": "14 y 15",
+      "titulo": "Proyecto integrador: Farola automática",
+      "tipo": "investigacion",
+      "resumen": "Diseñar, programar, probar y documentar una farola.",
+      "evaluable": true
+    },
+    {
+      "numero": 34,
+      "semana": 16,
+      "titulo": "Autoevaluación anual",
+      "tipo": "evaluacion",
+      "resumen": "Qué aprendiste en la segunda mitad del año."
+    }
+  ]
+}

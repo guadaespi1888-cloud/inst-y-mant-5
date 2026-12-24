@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dib" viewBox="0 0 320 210">
+<g class="ru enlace"><path d="M66 74h54M200 74h52M160 108v30"/></g>
+<rect class="s" x="8" y="42" width="62" height="62" rx="12"/><rect class="l" x="8" y="42" width="62" height="62" rx="12"/><text x="39" y="84" style="font-size:30px">A</text><text class="c" x="39" y="122">Entrada</text>
+<rect class="fu" x="120" y="36" width="80" height="74" rx="12"/><path class="ru" d="M136 26v10M150 26v10M170 26v10M184 26v10"/><text class="tb" x="160" y="70">CPU</text><text class="tb c" x="160" y="90">+ RAM</text><text class="c" x="160" y="20">Proceso</text>
+<rect class="s" x="250" y="42" width="62" height="50" rx="7"/><rect class="l" x="250" y="42" width="62" height="50" rx="7"/><path class="l" d="M281 92v11M266 104h30"/><g class="luego"><text x="281" y="78" style="font-size:28px">A</text></g><text class="c" x="281" y="122">Salida</text>
+<rect class="s" x="108" y="142" width="104" height="38" rx="9"/><rect class="l" x="108" y="142" width="104" height="38" rx="9"/><path class="l" d="M122 161h46M190 161h.1"/><text class="c" x="160" y="200">Almacenamiento, si guardás</text>
+</svg>

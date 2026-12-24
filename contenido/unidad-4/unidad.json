@@ -1,0 +1,21 @@
+{
+  "titulo": "Instalación de software",
+  "cuatrimestre": 1,
+  "resumen": "BIOS/UEFI y arranque, instalación de un sistema operativo, drivers, actualizaciones y backup.",
+  "fichas": [
+    {
+      "numero": 14,
+      "semana": 13,
+      "titulo": "Paso a paso de la instalación",
+      "tipo": "practica",
+      "resumen": "Qué pasa al encender y cómo se instala un sistema operativo."
+    },
+    {
+      "numero": 15,
+      "semana": 14,
+      "titulo": "Drivers, actualizaciones y mi plan de backup",
+      "tipo": "practica",
+      "resumen": "Qué hacer después de instalar y cómo cuidar tus datos."
+    }
+  ]
+}

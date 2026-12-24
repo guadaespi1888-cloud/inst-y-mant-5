@@ -1,0 +1,36 @@
+{
+  "titulo": "Electricidad aplicada a los equipos",
+  "cuatrimestre": 2,
+  "resumen": "Tensión, corriente y resistencia, ley de Ohm, corriente continua y alterna, y multímetro.",
+  "fichas": [
+    {
+      "numero": 21,
+      "semana": 1,
+      "titulo": "Tensión, corriente y resistencia",
+      "tipo": "practica",
+      "resumen": "Las magnitudes eléctricas y la comparación con el agua."
+    },
+    {
+      "numero": 22,
+      "semana": 2,
+      "titulo": "Calculo con la ley de Ohm",
+      "tipo": "practica",
+      "resumen": "Problemas de ley de Ohm y potencia."
+    },
+    {
+      "numero": 23,
+      "semana": 3,
+      "titulo": "Corriente continua o alterna",
+      "tipo": "practica",
+      "resumen": "Dos tipos de corriente y seguridad eléctrica."
+    },
+    {
+      "numero": 24,
+      "semana": 4,
+      "titulo": "Mido con el multímetro",
+      "tipo": "practica",
+      "resumen": "Cómo se usa el tester y un registro de mediciones.",
+      "evaluable": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "titulo": "El técnico, el taller y la computadora",
+  "cuatrimestre": 1,
+  "resumen": "Qué es la materia y qué hace un técnico, las normas y las herramientas del taller, cómo funciona una computadora y el primer registro técnico.",
+  "fichas": [
+    { "numero": 1, "semana": 1, "titulo": "¿Qué es Instalación y Mantenimiento de Equipos Monousuarios?", "tipo": "practica", "resumen": "El nombre de la materia palabra por palabra, equipos monousuarios y multiusuarios, y el recorrido del año.", "recursos": ["Cuadernillo"], "objetivo": "Entender de qué trata la materia y diferenciar un equipo monousuario de un sistema multiusuario." },
+    { "numero": 2, "semana": 1, "titulo": "El trabajo del técnico", "tipo": "investigacion", "resumen": "Qué tareas hace un técnico, cómo atiende a un cliente, un dilema ético y una entrevista.", "recursos": ["Cuadernillo", "Una persona que trabaje con tecnología para entrevistar"], "objetivo": "Reconocer las tareas, los ámbitos de trabajo y las responsabilidades de un técnico." },
+    { "numero": 3, "semana": 2, "titulo": "Reglas del taller", "tipo": "practica", "resumen": "Las siete reglas, una situación para resolver y el compromiso de seguridad.", "recursos": ["Cuadernillo, para firmar el compromiso"], "objetivo": "Explicar por qué hay reglas en el taller y comprometerse a cumplirlas." },
+    { "numero": 4, "semana": 2, "titulo": "Mi caja de herramientas", "tipo": "practica", "resumen": "Las herramientas del técnico, la descarga electrostática y qué usar en cada caso.", "recursos": ["Cuadernillo"], "objetivo": "Elegir la herramienta adecuada para cada problema." },
+    { "numero": 5, "semana": 3, "titulo": "Entrada, proceso y salida", "tipo": "practica", "resumen": "El esquema de cualquier computadora y dispositivos para clasificar.", "recursos": ["Cuadernillo"], "objetivo": "Diferenciar entrada, proceso, salida y almacenamiento, y hardware de software." },
+    { "numero": 6, "semana": 4, "titulo": "Registro técnico: relevamiento de un equipo", "tipo": "practica", "evaluable": true, "resumen": "Observar una PC del aula en grupo y anotar cómo está, sin repararla.", "recursos": ["Cuadernillo", "Una PC del aula", "Un grupo de 3"], "objetivo": "Relevar un equipo y documentarlo en un registro técnico completo." }
+  ],
+  "presentacion": "Qué hace un técnico, cómo se trabaja seguro en el taller y qué pasa adentro de la computadora cuando tocás una tecla."
+}

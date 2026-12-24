@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dib" viewBox="0 0 320 214">
+<rect x="6" y="6" width="308" height="182" rx="10" fill="#fff" stroke="#9cb6ca" stroke-width="2"/><path d="M6 36V16A10 10 0 0 1 16 6h288a10 10 0 0 1 10 10v20z" class="fu"/><text class="tb r c" x="18" y="26" style="font-weight:600">Información del sistema</text><path class="lt" d="M284 16l10 10M294 16l-10 10"/>
+<g class="papel"><rect x="14" y="46" width="292" height="30" fill="#d8effd" rx="4"/><text class="r c" x="22" y="66">Sistema operativo</text><text class="r c" x="142" y="66" style="font-weight:600">Windows 10 Pro</text><text class="r c" x="22" y="96">Procesador</text><text class="r c" x="142" y="96" style="font-weight:600">2 núcleos, 2,4 GHz</text><text class="r c" x="22" y="126">Memoria (RAM)</text><text class="r c" x="142" y="126" style="font-weight:600">8,00 GB</text><text class="r c" x="22" y="156">Fabricante</text><text class="r c" x="142" y="156" style="font-weight:600">Marca inventada</text></g><path d="M14 106h292M14 136h292M14 166h292" stroke="#d3e2ed" stroke-width="1.5"/>
+<text class="c" x="160" y="207">Pantalla simplificada, con datos inventados</text>
+</svg>
