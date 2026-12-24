@@ -8,7 +8,12 @@
       "semana": 15,
       "titulo": "Dibujo la red",
       "tipo": "practica",
-      "resumen": "Tipos de redes, topologías y dispositivos."
+      "resumen": "Tipos de redes, topologías y dispositivos.",
+      "recursos": [
+        "Cuadernillo",
+        "Carpeta, para dibujar"
+      ],
+      "objetivo": "Reconocer topologías y dispositivos, y representar una red."
     },
     {
       "numero": 17,
@@ -16,14 +21,25 @@
       "titulo": "Armo un cable de red",
       "tipo": "practica",
       "resumen": "El cable UTP y las normas de colores.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Cable UTP y fichas RJ45",
+        "Pinza crimpeadora y tester de red"
+      ],
+      "objetivo": "Armar un cable de red con la norma T568B y comprobar que funciona."
     },
     {
       "numero": 18,
       "semana": 17,
       "titulo": "Comandos de red",
       "tipo": "practica",
-      "resumen": "Diagnosticar la red desde la consola."
+      "resumen": "Diagnosticar la red desde la consola.",
+      "recursos": [
+        "Cuadernillo",
+        "Una PC con consola y conexión a internet"
+      ],
+      "objetivo": "Usar comandos de red para encontrar dónde está un problema."
     },
     {
       "numero": 19,
@@ -31,14 +47,24 @@
       "titulo": "TP integrador: Mi empresa informática",
       "tipo": "investigacion",
       "resumen": "Planificar los equipos y la red de una empresa.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Un grupo de 2 o 3"
+      ],
+      "objetivo": "Planificar los equipos y la red de una empresa, y justificar cada decisión."
     },
     {
       "numero": 20,
       "semana": 18,
       "titulo": "Autoevaluación del 1.er cuatrimestre",
       "tipo": "evaluacion",
-      "resumen": "Qué sabés hacer y qué tenés que repasar."
+      "resumen": "Qué sabés hacer y qué tenés que repasar.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Reconocer qué sabés hacer y qué tenés que repasar."
     }
-  ]
+  ],
+  "presentacion": "Cómo viajan los datos, las topologías, el cable de red, los comandos de la consola y el arranque del TP."
 }

@@ -8,21 +8,35 @@
       "semana": 1,
       "titulo": "Tensión, corriente y resistencia",
       "tipo": "practica",
-      "resumen": "Las magnitudes eléctricas y la comparación con el agua."
+      "resumen": "Las magnitudes eléctricas y la comparación con el agua.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Diferenciar tensión, corriente y resistencia, y conductores de aislantes."
     },
     {
       "numero": 22,
       "semana": 2,
       "titulo": "Calculo con la ley de Ohm",
       "tipo": "practica",
-      "resumen": "Problemas de ley de Ohm y potencia."
+      "resumen": "Problemas de ley de Ohm y potencia.",
+      "recursos": [
+        "Cuadernillo",
+        "Calculadora",
+        "La etiqueta de la fuente de una PC"
+      ],
+      "objetivo": "Resolver problemas con la ley de Ohm y la potencia."
     },
     {
       "numero": 23,
       "semana": 3,
       "titulo": "Corriente continua o alterna",
       "tipo": "practica",
-      "resumen": "Dos tipos de corriente y seguridad eléctrica."
+      "resumen": "Dos tipos de corriente y seguridad eléctrica.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Diferenciar corriente continua y alterna, y explicar las protecciones eléctricas."
     },
     {
       "numero": 24,
@@ -30,7 +44,14 @@
       "titulo": "Mido con el multímetro",
       "tipo": "practica",
       "resumen": "Cómo se usa el tester y un registro de mediciones.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Multímetro, pilas y resistencias",
+        "Una pareja"
+      ],
+      "objetivo": "Medir con el multímetro de forma segura y comparar con el valor esperado."
     }
-  ]
+  ],
+  "presentacion": "Tensión, corriente y resistencia, la ley de Ohm, seguridad eléctrica y el uso del multímetro."
 }

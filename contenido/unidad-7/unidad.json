@@ -8,14 +8,23 @@
       "semana": 5,
       "titulo": "Leo un esquema",
       "tipo": "practica",
-      "resumen": "Las partes de un circuito y sus símbolos."
+      "resumen": "Las partes de un circuito y sus símbolos.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Reconocer los símbolos y dibujar un circuito."
     },
     {
       "numero": 26,
       "semana": 6,
       "titulo": "Serie o paralelo",
       "tipo": "practica",
-      "resumen": "Dos formas de conectar."
+      "resumen": "Dos formas de conectar.",
+      "recursos": [
+        "Cuadernillo",
+        "Calculadora"
+      ],
+      "objetivo": "Diferenciar serie y paralelo, y calcular la resistencia total."
     },
     {
       "numero": 27,
@@ -23,7 +32,13 @@
       "titulo": "Mis circuitos en Tinkercad",
       "tipo": "practica",
       "resumen": "Tres circuitos con LED en el simulador.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "PC con internet, para usar Tinkercad"
+      ],
+      "objetivo": "Armar circuitos con LED y leer el valor de una resistencia."
     }
-  ]
+  ],
+  "presentacion": "Las partes de un circuito, los símbolos, serie y paralelo, el código de colores y Tinkercad."
 }

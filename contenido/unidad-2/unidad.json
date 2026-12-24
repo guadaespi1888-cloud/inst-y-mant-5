@@ -8,28 +8,47 @@
       "semana": 5,
       "titulo": "Cuatro equipos, cuatro usos",
       "tipo": "practica",
-      "resumen": "Netbook, notebook, PC de escritorio y All-in-One."
+      "resumen": "Netbook, notebook, PC de escritorio y All-in-One.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Comparar los cuatro tipos de equipos según su uso y sus características."
     },
     {
       "numero": 8,
       "semana": 6,
       "titulo": "Detective de componentes",
       "tipo": "practica",
-      "resumen": "Los componentes internos y la placa madre."
+      "resumen": "Los componentes internos y la placa madre.",
+      "recursos": [
+        "Cuadernillo",
+        "PC abierta de muestra"
+      ],
+      "objetivo": "Reconocer los componentes internos y explicar la función de cada uno."
     },
     {
       "numero": 9,
       "semana": 7,
       "titulo": "Rotulo los puertos",
       "tipo": "practica",
-      "resumen": "Los puertos del panel trasero y qué se conecta en cada uno."
+      "resumen": "Los puertos del panel trasero y qué se conecta en cada uno.",
+      "recursos": [
+        "Cuadernillo",
+        "Cables y conectores del aula"
+      ],
+      "objetivo": "Identificar los puertos y qué se conecta en cada uno."
     },
     {
       "numero": 10,
       "semana": 8,
       "titulo": "¿Qué equipo le conviene?",
       "tipo": "practica",
-      "resumen": "Cinco casos para elegir con criterio técnico."
+      "resumen": "Cinco casos para elegir con criterio técnico.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Elegir el equipo adecuado para un cliente y justificarlo con argumentos técnicos."
     }
-  ]
+  ],
+  "presentacion": "Los tipos de equipos, qué hay adentro de una PC, para qué sirve cada puerto y cómo recomendar con argumentos."
 }

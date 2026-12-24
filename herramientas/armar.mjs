@@ -6,7 +6,6 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cerrar, completar } from './candado.mjs';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const de = (...p) => path.join(raiz, ...p);
@@ -18,15 +17,11 @@ function fallar(m) { console.error('\n✗ ' + m + '\n'); process.exit(1); }
 const LIMITE = 15 * 1024 * 1024;
 const salida = process.env.SALIDA ? path.resolve(process.env.SALIDA) : de('docs');
 const contenido = process.env.CONTENIDO ? path.resolve(process.env.CONTENIDO) : de('contenido');
-// Material de las unidades cerradas: está en otro repositorio, privado, al lado de este.
-const privado = process.env.PRIVADO ? path.resolve(process.env.PRIVADO) : path.resolve(raiz, '..', path.basename(raiz) + '-privado');
-const cifrado = process.env.CIFRADO ? path.resolve(process.env.CIFRADO) : de('cifrado');
 const borrador = process.argv.includes('--borrador');
 
 // ---------- Texto con formato (Markdown simple) ----------
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const imagenes = new Map();
-let adentro = false; // en una unidad cerrada, las fotos van dentro del archivo cifrado
 
 function figura(alt, ruta, carpeta, archivo) {
   const p = path.join(carpeta, ruta);
@@ -35,7 +30,6 @@ function figura(alt, ruta, carpeta, archivo) {
     return leer(p).replace(/<\?xml.*?\?>/, '').replace('<svg', `<svg role="img" aria-label="${esc(alt)}"`).trim();
   const peso = fs.statSync(p).size;
   if (peso > 200 * 1024) errores.push(`${archivo}: ${ruta} pesa ${Math.round(peso / 1024)} KB. El máximo por imagen es 200 KB.`);
-  if (adentro) return `<img src="data:image/${path.extname(p).slice(1).toLowerCase().replace('jpg', 'jpeg')};base64,${fs.readFileSync(p).toString('base64')}" alt="${esc(alt)}">`;
   const destino = 'img/' + path.basename(carpeta) + '-' + path.basename(ruta).toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
   imagenes.set(destino, p);
   return `<img src="${destino}" alt="${esc(alt)}" loading="lazy">`;
@@ -44,6 +38,8 @@ function linea(t) {
   return esc(t)
     // Dentro de `código`, el asterisco es una multiplicación y no letra inclinada.
     .replace(/`([^`]+)`/g, (_, c) => `<code>${c.replace(/\*/g, '&#42;')}</code>`)
+    // Signo de tensión continua: se dibuja, porque a muchos celulares les falta esa letra.
+    .replace(/⎓/g, '<svg class="cc" viewBox="0 0 16 10" role="img" aria-label=" continua"><path d="M1 2h14M1 7h3M6.500 7h3M12 7h3"/></svg>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => /^https?:/.test(u)
@@ -72,6 +68,15 @@ function formato(texto, carpeta, archivo) {
       }
       if ((m = l.match(/^(#{1,3}) (.+)$/))) { h += `<h${m[1].length + (m[1].length === 1 ? 1 : 0)}>${linea(m[2])}</h${m[1].length + (m[1].length === 1 ? 1 : 0)}>`; i++; continue; }
       if ((m = l.match(/^!\[([^\]]+)\]\(([^)]+)\)$/))) { h += `<figure>${figura(m[1], m[2], carpeta, archivo)}</figure>`; i++; continue; }
+      // Programas y consola: se respetan los renglones y los espacios.
+      if ((m = l.match(/^```(\w*)\s*(.*)$/))) {
+        const c = []; i++;
+        while (i < L.length && L[i].trim() !== '```') c.push(L[i++]);
+        if (i >= L.length) errores.push(`${archivo}: falta cerrar un programa con tres comillas`);
+        i++;
+        h += `<div class="codigo${m[1] === 'consola' ? ' consola' : ''}">${m[2] ? `<span>${esc(m[2])}</span>` : ''}<pre>${esc(c.join('\n')).replace(/(\/\/.*)$/gm, '<i>$1</i>')}</pre></div>`;
+        continue;
+      }
       if (/^!\[\]/.test(l)) { errores.push(`${archivo}: hay una imagen sin descripción`); i++; continue; }
       if (/^\|/.test(l)) {
         const f = [];
@@ -79,7 +84,7 @@ function formato(texto, carpeta, archivo) {
         const [cab, , ...cuerpo] = f;
         // Las tablas de números no se apilan en el celular: se ven como planilla.
         const bin = cab.filter(c => /^\d+$/.test(c)).length > 3;
-        h += `<div class="tabla${bin ? ' bin' : ''}" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr>${cab.map(c => `<th scope="col">${linea(c)}</th>`).join('')}</tr></thead><tbody>${cuerpo.map(r => `<tr>${r.map((c, k) => k ? `<td data-t="${esc(cab[k] || '')}">${linea(c)}</td>` : c ? `<th scope="row">${linea(c)}</th>` : `<td data-t="${esc(cab[k])}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+        h += `<div class="tabla${bin ? ' bin' : /^(Puedo|Color$)/.test(cab[0]) ? ' bin auto' : ''}" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr>${cab.map(c => `<th scope="col">${linea(c)}</th>`).join('')}</tr></thead><tbody>${cuerpo.map(r => `<tr>${r.map((c, k) => k ? `<td data-t="${esc(cab[k] || '')}">${linea(c)}</td>` : c ? `<th scope="row">${linea(c)}</th>` : `<td data-t="${esc(cab[k])}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
         continue;
       }
       if (/^(- |\d+\. )/.test(l)) {
@@ -95,7 +100,7 @@ function formato(texto, carpeta, archivo) {
         continue;
       }
       const p = [];
-      while (i < L.length && L[i].trim() && !/^(#|\||- |\d+\. |:::|!\[)/.test(L[i])) p.push(L[i++].trim());
+      while (i < L.length && L[i].trim() && !/^(#|\||- |\d+\. |:::|```|!\[)/.test(L[i])) p.push(L[i++].trim());
       if (!p.length) { errores.push(`${archivo}: no entiendo esta línea: ${l}`); i++; continue; }
       h += `<p>${linea(p.join(' '))}</p>`;
     }
@@ -125,8 +130,9 @@ const archivos = new Map(); // ruta publicada → Buffer
 const poner = (u, x) => archivos.set(u, Buffer.isBuffer(x) ? x : Buffer.from(x));
 const buscador = [];
 
-function compilar(n, c, buscador, faltan) {
-  const u = json(path.join(c, 'unidad.json'));
+const unidades = [];
+for (let n = 1; n <= 8; n++) {
+  const c = path.join(contenido, `unidad-${n}`), u = json(path.join(c, 'unidad.json'));
   const ver = f => fs.existsSync(path.join(c, f));
   const exp = ver('explicacion.md') ? formato(leer(path.join(c, 'explicacion.md')), c, `unidad-${n}/explicacion.md`) : null;
   let pres = null;
@@ -150,29 +156,12 @@ function compilar(n, c, buscador, faltan) {
     const h = s.match(/^<h2>(.*?)<\/h2>/);
     if (h) buscador.push({ r: `#/presentacion/${n}/${k + 1}`, t: plano(h[1]), u: n, x: plano(s.slice(h[0].length)) });
   });
-  return { datos: { numero: n, titulo: u.titulo, explicacion: exp, presentacion: pres, fichas }, ficha: { numero: n, titulo: u.titulo, cuatrimestre: u.cuatrimestre, resumen: u.resumen,
+  poner(`datos/unidad-${n}.json`, JSON.stringify({ numero: n, titulo: u.titulo, explicacion: exp, presentacion: pres, fichas }));
+  unidades.push({ numero: n, titulo: u.titulo, cuatrimestre: u.cuatrimestre, resumen: u.resumen,
     explicacion: !!exp, temas: exp ? [...exp.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => plano(m[1])) : [],
     minutos: exp ? Math.max(1, Math.round(plano(exp).split(' ').length / 180)) : 0,
     presentacion: pres ? pres.length : 0, detalle: u.presentacion || '', videos: u.videos || [],
-    fichas: fichas.map(({ html, ...f }) => ({ ...f, lista: !!html })) } };
-}
-const unidades = [], cerradas = [];
-for (let n = 1; n <= 8; n++) {
-  const c = path.join(contenido, `unidad-${n}`), p = path.join(privado, `unidad-${n}`), guardado = path.join(cifrado, `unidad-${n}.json`);
-  const conPrivado = fs.existsSync(path.join(p, 'unidad.json'));
-  if (!conPrivado && !fs.existsSync(guardado)) {
-    const x = compilar(n, c, buscador, faltan); poner(`datos/unidad-${n}.json`, JSON.stringify(x.datos)); unidades.push(x.ficha); continue;
-  }
-  const sueltos = fs.readdirSync(c).filter(f => f !== 'unidad.json');
-  if (sueltos.length) errores.push(`La unidad ${n} está cerrada, pero hay material a la vista en contenido/unidad-${n}: ${sueltos.join(', ')}`);
-  unidades.push({ ...compilar(n, c, [], []).ficha, cerrada: 1 }); cerradas.push(n);
-  if (conPrivado) { // sin el repositorio privado se publica la última versión cifrada
-    const arch = path.join(privado, 'codigos.json'), antes = fs.existsSync(arch) ? leer(arch) : '{}', secreto = completar(JSON.parse(antes), [n]);
-    if (JSON.stringify(JSON.parse(antes)) !== JSON.stringify(secreto)) fs.writeFileSync(arch, JSON.stringify(secreto, null, 2) + '\n');
-    const textos = []; adentro = true; const x = compilar(n, p, textos, faltan); adentro = false;
-    fs.mkdirSync(cifrado, { recursive: true }); fs.writeFileSync(guardado, cerrar(n, secreto, { ...x, textos }));
-  }
-  poner(`datos/unidad-${n}.json`, fs.readFileSync(guardado));
+    fichas: fichas.map(({ html, ...f }) => ({ ...f, lista: !!html })) });
 }
 const glosario = leer(path.join(contenido, 'glosario.md')).split('\n').filter(l => /^- \*\*/.test(l)).map(l => {
   const m = l.match(/^- \*\*(.+?)\*\*: (.+)$/); if (!m) fallar('glosario.md: no entiendo ' + l);
@@ -214,7 +203,6 @@ fs.writeFileSync(path.join(salida, '.nojekyll'), '');
 fs.writeFileSync(path.join(salida, 'descarga.json'), JSON.stringify({ version: novedades[0].version, huella, novedades, archivos: lista }));
 
 console.log(`✓ Versión ${novedades[0].version} armada: ${lista.length} archivos, ${(total / 1024).toFixed(0)} KB (máximo 15 MB).`);
-if (cerradas.length) console.log(`Unidades cerradas con código: ${cerradas.join(', ')}`);
 console.log(`\nFalta contenido (sale como "Próximamente"): ${faltan.length}`);
 if (process.argv.includes('--faltan')) faltan.forEach(f => console.log('  - ' + f));
 else console.log('  Para ver la lista: node herramientas/armar.mjs --borrador --faltan');

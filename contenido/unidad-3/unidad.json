@@ -8,7 +8,11 @@
       "semana": 10,
       "titulo": "Preventivo o correctivo",
       "tipo": "practica",
-      "resumen": "Los tipos de mantenimiento y un plan para el laboratorio."
+      "resumen": "Los tipos de mantenimiento y un plan para el laboratorio.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Diferenciar los tipos de mantenimiento y armar un plan preventivo."
     },
     {
       "numero": 12,
@@ -16,14 +20,26 @@
       "titulo": "Desarmado guiado de netbook",
       "tipo": "practica",
       "resumen": "La secuencia para desarmar y armar un equipo.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Netbook en desuso",
+        "Destornilladores, pulsera antiestática y recipientes",
+        "Un grupo de 3"
+      ],
+      "objetivo": "Desarmar y armar una netbook con seguridad, siguiendo una secuencia."
     },
     {
       "numero": 13,
       "semana": 12,
       "titulo": "El equipo no enciende: diagnóstico de fallas",
       "tipo": "practica",
-      "resumen": "Cómo piensa un técnico cuando algo falla."
+      "resumen": "Cómo piensa un técnico cuando algo falla.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Diagnosticar una falla con método, de lo más simple a lo más complejo."
     }
-  ]
+  ],
+  "presentacion": "Los tipos de mantenimiento, cómo desarmar sin romper y el método para encontrar una falla."
 }

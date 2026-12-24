@@ -8,7 +8,12 @@
       "semana": 9,
       "titulo": "Conozco el Arduino",
       "tipo": "practica",
-      "resumen": "Las partes de la placa y el primer programa."
+      "resumen": "Las partes de la placa y el primer programa.",
+      "recursos": [
+        "Cuadernillo",
+        "Placa Arduino UNO o Tinkercad"
+      ],
+      "objetivo": "Reconocer las partes de la placa y modificar un primer programa."
     },
     {
       "numero": 29,
@@ -16,28 +21,49 @@
       "titulo": "Programo un semáforo",
       "tipo": "practica",
       "resumen": "Tres LED y un programa.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Arduino, tres LED y tres resistencias de 220 Ω, o Tinkercad",
+        "Una pareja"
+      ],
+      "objetivo": "Programar una secuencia con salidas digitales."
     },
     {
       "numero": 30,
       "semana": 11,
       "titulo": "Un botón que decide",
       "tipo": "practica",
-      "resumen": "Entradas digitales y condicionales."
+      "resumen": "Entradas digitales y condicionales.",
+      "recursos": [
+        "Cuadernillo",
+        "Arduino, pulsador, LED y resistencias, o Tinkercad"
+      ],
+      "objetivo": "Leer un pulsador y tomar decisiones con if y else."
     },
     {
       "numero": 31,
       "semana": 12,
       "titulo": "Controlo el brillo",
       "tipo": "practica",
-      "resumen": "Entradas analógicas, PWM y Serial Monitor."
+      "resumen": "Entradas analógicas, PWM y Serial Monitor.",
+      "recursos": [
+        "Cuadernillo",
+        "Arduino, potenciómetro, LED y resistencia, o Tinkercad"
+      ],
+      "objetivo": "Leer una entrada analógica y controlar el brillo de un LED."
     },
     {
       "numero": 32,
       "semana": 13,
       "titulo": "Si está oscuro...",
       "tipo": "practica",
-      "resumen": "El sensor de luz LDR."
+      "resumen": "El sensor de luz LDR.",
+      "recursos": [
+        "Cuadernillo",
+        "Arduino, LDR, LED y resistencias, o Tinkercad"
+      ],
+      "objetivo": "Usar un sensor de luz y ajustar un umbral."
     },
     {
       "numero": 33,
@@ -45,14 +71,25 @@
       "titulo": "Proyecto integrador: Farola automática",
       "tipo": "investigacion",
       "resumen": "Diseñar, programar, probar y documentar una farola.",
-      "evaluable": true
+      "evaluable": true,
+      "recursos": [
+        "Cuadernillo",
+        "Arduino, LDR, dos LED y resistencias, o Tinkercad",
+        "Un grupo de 2 o 3"
+      ],
+      "objetivo": "Diseñar, programar, probar y documentar una farola automática."
     },
     {
       "numero": 34,
       "semana": 16,
       "titulo": "Autoevaluación anual",
       "tipo": "evaluacion",
-      "resumen": "Qué aprendiste en la segunda mitad del año."
+      "resumen": "Qué aprendiste en la segunda mitad del año.",
+      "recursos": [
+        "Cuadernillo"
+      ],
+      "objetivo": "Reconocer qué aprendiste en la segunda mitad del año."
     }
-  ]
+  ],
+  "presentacion": "De prender un LED a una farola automática: salidas, entradas, sensores y decisiones."
 }

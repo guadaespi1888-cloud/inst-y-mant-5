@@ -8,14 +8,26 @@
       "semana": 13,
       "titulo": "Paso a paso de la instalación",
       "tipo": "practica",
-      "resumen": "Qué pasa al encender y cómo se instala un sistema operativo."
+      "resumen": "Qué pasa al encender y cómo se instala un sistema operativo.",
+      "recursos": [
+        "Cuadernillo",
+        "PC con VirtualBox",
+        "Imagen ISO de un sistema operativo"
+      ],
+      "objetivo": "Explicar cómo arranca una computadora y cómo se instala un sistema operativo."
     },
     {
       "numero": 15,
       "semana": 14,
       "titulo": "Drivers, actualizaciones y mi plan de backup",
       "tipo": "practica",
-      "resumen": "Qué hacer después de instalar y cómo cuidar tus datos."
+      "resumen": "Qué hacer después de instalar y cómo cuidar tus datos.",
+      "recursos": [
+        "Cuadernillo",
+        "Una PC del aula"
+      ],
+      "objetivo": "Revisar los controladores de una PC y diseñar un plan de copias de seguridad."
     }
-  ]
+  ],
+  "presentacion": "Qué pasa al encender, cómo se instala un sistema, para qué sirven los drivers y cómo cuidar tus datos."
 }
